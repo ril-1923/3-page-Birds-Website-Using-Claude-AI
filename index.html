@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Birds of Paradise – Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #e8c96b;
+      --deep-green: #1a3a2a;
+      --emerald: #2d6a4f;
+      --cream: #fdf6e3;
+      --coral: #e07a5f;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background-color: var(--deep-green);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* SVG tropical background pattern */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #0d2b1e;
+      background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(45,106,79,0.45) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(232,201,107,0.15) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%232d6a4f' stop-opacity='0.3'/%3E%3Cstop offset='100%25' stop-color='transparent'/%3E%3C/radialGradient%3E%3C/defs%3E%3C!-- Leaves --%3E%3Cellipse cx='80' cy='340' rx='10' ry='60' fill='%231a3a2a' transform='rotate(-30 80 340)'/%3E%3Cellipse cx='80' cy='340' rx='8' ry='55' fill='%232d6a4f' transform='rotate(-30 80 340)'/%3E%3Cellipse cx='320' cy='60' rx='10' ry='70' fill='%231a3a2a' transform='rotate(40 320 60)'/%3E%3Cellipse cx='320' cy='60' rx='8' ry='65' fill='%232d6a4f' transform='rotate(40 320 60)'/%3E%3Cellipse cx='200' cy='380' rx='12' ry='80' fill='%231a3a2a' transform='rotate(-10 200 380)'/%3E%3Cellipse cx='200' cy='380' rx='9' ry='75' fill='%232d6a4f' transform='rotate(-10 200 380)'/%3E%3Cellipse cx='10' cy='150' rx='8' ry='50' fill='%231a3a2a' transform='rotate(20 10 150)'/%3E%3Cellipse cx='390' cy='250' rx='8' ry='50' fill='%231a3a2a' transform='rotate(-20 390 250)'/%3E%3C/svg%3E");
+      background-size: cover, cover, 400px 400px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Ccircle cx='500' cy='100' r='200' fill='%23e8c96b' opacity='0.04'/%3E%3Ccircle cx='100' cy='500' r='150' fill='%232d6a4f' opacity='0.15'/%3E%3C/svg%3E") center/cover;
+      pointer-events: none;
+    }
+
+    /* Animated floating feathers */
+    .feather {
+      position: absolute;
+      width: 6px;
+      height: 28px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      opacity: 0.25;
+      animation: floatFeather linear infinite;
+    }
+
+    @keyframes floatFeather {
+      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.25; }
+      90%  { opacity: 0.15; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.3s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      font-weight: 700;
+      line-height: 1.0;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.6s forwards;
+    }
+
+    .hero-title em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-weight: 300;
+      color: rgba(253,246,227,0.7);
+      max-width: 560px;
+      margin: 1.5rem auto 2.5rem;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.9s forwards;
+    }
+
+    .hero-btns {
+      opacity: 0;
+      animation: fadeUp 0.9s 1.1s forwards;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--deep-green);
+      border: none;
+      padding: 0.85rem 2.2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+
+    .btn-gold:hover {
+      background: #f0d678;
+      color: var(--deep-green);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(232,201,107,0.35);
+    }
+
+    .btn-outline-gold {
+      background: transparent;
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      padding: 0.85rem 2.2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(232,201,107,0.12);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Navbar */
+    .navbar-custom {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(13,43,30,0.9), transparent);
+      backdrop-filter: blur(4px);
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-links a {
+      color: rgba(253,246,227,0.8);
+      text-decoration: none;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-left: 2rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold);
+    }
+
+    /* Cards Section */
+    .section-cards {
+      padding: 6rem 0 5rem;
+      background: 
+        linear-gradient(180deg, #0d2b1e 0%, #122b1f 40%, #0f2318 100%);
+      background-image:
+        linear-gradient(180deg, #0d2b1e 0%, #0f2318 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Ccircle cx='150' cy='150' r='100' fill='none' stroke='%232d6a4f' stroke-width='0.5' opacity='0.3'/%3E%3Ccircle cx='150' cy='150' r='60' fill='none' stroke='%23e8c96b' stroke-width='0.3' opacity='0.2'/%3E%3C/svg%3E");
+      background-size: cover, 300px 300px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--cream);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title span { color: var(--gold); font-style: italic; }
+
+    .section-divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 1rem auto 3rem;
+    }
+
+    .bird-card {
+      background: rgba(45,106,79,0.12);
+      border: 1px solid rgba(232,201,107,0.2);
+      border-radius: 0;
+      overflow: hidden;
+      transition: all 0.4s;
+      height: 100%;
+    }
+
+    .bird-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(232,201,107,0.6);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    .card-bird-visual {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-bird-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(232,201,107,0.08), transparent 70%);
+    }
+
+    .card-body-custom {
+      padding: 1.5rem;
+    }
+
+    .card-bird-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .card-bird-latin {
+      font-style: italic;
+      font-size: 0.85rem;
+      color: rgba(253,246,227,0.5);
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+
+    .card-bird-desc {
+      font-size: 0.95rem;
+      color: rgba(253,246,227,0.75);
+      line-height: 1.65;
+    }
+
+    .card-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.3rem 0.8rem;
+      background: rgba(232,201,107,0.15);
+      border: 1px solid rgba(232,201,107,0.35);
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Facts Band */
+    .facts-band {
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--deep-green) 100%);
+      border-top: 1px solid rgba(232,201,107,0.2);
+      border-bottom: 1px solid rgba(232,201,107,0.2);
+      padding: 3rem 0;
+    }
+
+    .fact-item {
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .fact-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: var(--gold);
+      line-height: 1;
+      font-style: italic;
+    }
+
+    .fact-label {
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(253,246,227,0.6);
+      margin-top: 0.3rem;
+    }
+
+    /* CTA */
+    .cta-section {
+      padding: 5rem 0;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at center, rgba(45,106,79,0.3) 0%, transparent 70%),
+        #0d2b1e;
+    }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+      color: rgba(253,246,227,0.65);
+      max-width: 500px;
+      margin: 0 auto 2rem;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    footer {
+      background: #07160f;
+      padding: 2rem;
+      text-align: center;
+      color: rgba(253,246,227,0.35);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      border-top: 1px solid rgba(232,201,107,0.1);
+    }
+
+    footer a { color: var(--gold); text-decoration: none; }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar-custom">
+    <a href="index.html" class="nav-brand">🦜 AviFauna</a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="nocturnal.html">Night Birds</a>
+      <a href="seabirds.html">Sea Birds</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <!-- Floating feathers -->
+    <div class="feather" style="left:10%; background:#e8c96b; animation-duration:12s; animation-delay:0s;"></div>
+    <div class="feather" style="left:25%; background:#2d6a4f; animation-duration:17s; animation-delay:3s;"></div>
+    <div class="feather" style="left:55%; background:#e07a5f; animation-duration:14s; animation-delay:1s;"></div>
+    <div class="feather" style="left:70%; background:#e8c96b; animation-duration:11s; animation-delay:5s;"></div>
+    <div class="feather" style="left:85%; background:#2d6a4f; animation-duration:16s; animation-delay:2s;"></div>
+    <div class="feather" style="left:40%; background:#fdf6e3; animation-duration:13s; animation-delay:7s;"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">✦ Welcome to the World of Birds ✦</p>
+      <h1 class="hero-title">Birds of<br><em>Paradise</em></h1>
+      <p class="hero-subtitle">
+        Discover the breathtaking diversity of avian life — from jewel-toned tropical birds
+        to the silent hunters of the night sky.
+      </p>
+      <div class="hero-btns">
+        <a href="nocturnal.html" class="btn-gold">Explore Night Birds</a>
+        <a href="seabirds.html" class="btn-outline-gold">Sea Birds →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Birds Cards -->
+  <section class="section-cards">
+    <div class="container">
+      <p class="hero-eyebrow text-center reveal" style="opacity:0; transform:translateY(20px);">Featured Species</p>
+      <h2 class="section-title reveal">Tropical <span>Wonders</span></h2>
+      <div class="section-divider reveal"></div>
+
+      <div class="row g-4">
+        <div class="col-md-4 reveal">
+          <div class="bird-card">
+            <div class="card-bird-visual" style="background: linear-gradient(135deg, #1a4731, #2d6a4f);">🦚</div>
+            <div class="card-body-custom">
+              <div class="card-bird-name">Indian Peacock</div>
+              <div class="card-bird-latin">Pavo cristatus</div>
+              <p class="card-bird-desc">The national bird of India, famed for its iridescent blue-green plumage and spectacular eye-spotted tail display during courtship.</p>
+              <span class="card-tag">South Asia</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="bird-card">
+            <div class="card-bird-visual" style="background: linear-gradient(135deg, #3a1a31, #6a2d5a);">🦜</div>
+            <div class="card-body-custom">
+              <div class="card-bird-name">Scarlet Macaw</div>
+              <div class="card-bird-latin">Ara macao</div>
+              <p class="card-bird-desc">A vibrant splash of red, yellow, and blue soaring through the rainforest canopy — one of the most recognizable birds on Earth.</p>
+              <span class="card-tag">Amazon</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="bird-card">
+            <div class="card-bird-visual" style="background: linear-gradient(135deg, #1a2f3a, #2d5a6a);">🦩</div>
+            <div class="card-body-custom">
+              <div class="card-bird-name">Flamingo</div>
+              <div class="card-bird-latin">Phoenicopterus roseus</div>
+              <p class="card-bird-desc">Their stunning pink colour comes from carotenoid pigments in the algae and crustaceans they filter-feed in shallow lagoons.</p>
+              <span class="card-tag">Africa · Americas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facts Band -->
+  <div class="facts-band reveal">
+    <div class="container">
+      <div class="row">
+        <div class="col-6 col-md-3">
+          <div class="fact-item">
+            <div class="fact-number" id="count1">0</div>
+            <div class="fact-label">Known Species</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="fact-item">
+            <div class="fact-number" id="count2">0</div>
+            <div class="fact-label">Continents</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="fact-item">
+            <div class="fact-number" id="count3">0</div>
+            <div class="fact-label">Migratory Species</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="fact-item">
+            <div class="fact-number" id="count4">0</div>
+            <div class="fact-label">Endangered Species</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="reveal">
+        <h2>Venture into the <em style="color:var(--gold)">Night</em></h2>
+        <p>Step beyond the daylight and meet the mysterious owls, nightjars, and other masters of darkness.</p>
+        <a href="nocturnal.html" class="btn-gold me-3">Explore Night Birds</a>
+        <a href="seabirds.html" class="btn-outline-gold">Sea Birds</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>🦜 AviFauna &nbsp;·&nbsp; <a href="index.html">Home</a> &nbsp;·&nbsp; <a href="nocturnal.html">Night Birds</a> &nbsp;·&nbsp; <a href="seabirds.html">Sea Birds</a></p>
+    <p style="margin-top:0.5rem;">A celebration of the world's most magnificent birds.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => observer.observe(r));
+
+    // Count-up animation
+    function countUp(el, target, suffix='') {
+      let current = 0;
+      const step = Math.ceil(target / 60);
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = current.toLocaleString() + suffix;
+        if (current >= target) clearInterval(timer);
+      }, 30);
+    }
+
+    const factsObserver = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        countUp(document.getElementById('count1'), 10000, '+');
+        countUp(document.getElementById('count2'), 7, '');
+        countUp(document.getElementById('count3'), 1800, '+');
+        countUp(document.getElementById('count4'), 1400, '+');
+        factsObserver.disconnect();
+      }
+    }, { threshold: 0.5 });
+    factsObserver.observe(document.querySelector('.facts-band'));
+  </script>
+</body>
+</html>
